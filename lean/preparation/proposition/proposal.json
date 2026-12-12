@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $p\\ge 2$ and $n\\ge p+2$, prove or disprove that the minimum length among nonconstant closed geodesics of $\\operatorname{St}(n,p)$ with the Euclidean metric is $2\\pi$.",
+      "id": "dimensions",
+      "lean_fragment": "∀ (n p : ℕ), 2 ≤ p → p + 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{St}(n,p)=\\{U\\in\\mathbb{R}^{n\\times p}:U^\\top U=I_p\\}$.",
+      "id": "frame_constraint",
+      "lean_fragment": "(c t).transpose * c t = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Euclidean metric is induced by the Frobenius inner product $\\langle X,Y\\rangle_{\\mathrm F}=\\operatorname{tr}(X^\\top Y)$.",
+      "id": "euclidean_metric",
+      "lean_fragment": "open scoped Matrix.Norms.Frobenius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Parametrize a closed geodesic as an affinely parametrized periodic curve $c:\\mathbb{R}\\to\\operatorname{St}(n,p)$ with $c(t+1)=c(t)$ for every $t$.",
+      "id": "periodicity",
+      "lean_fragment": "Function.Periodic c 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the minimum length among nonconstant closed geodesics of",
+      "id": "nonconstancy",
+      "lean_fragment": "∃ s t : ℝ, c s ≠ c t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the ambient matrix coordinates the geodesic equation is $\\ddot c=-c(\\dot c^\\top\\dot c)$.",
+      "id": "affine_geodesic_equation",
+      "lean_fragment": "HasDerivAt c (v t) t ∧\n        HasDerivAt v (-(c t * ((v t).transpose * v t))) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its length over this period is $\\int_0^1\\lVert\\dot c(t)\\rVert_{\\mathrm F}\\,dt$.",
+      "id": "one_period_length",
+      "lean_fragment": "∫ t in (0 : ℝ)..(1 : ℝ), ‖v t‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each such dimension, the claim is that every nonconstant closed geodesic has length at least $2\\pi$",
+      "id": "global_lower_bound",
+      "lean_fragment": "∀ c v, isNonconstantClosedGeodesic c v → 2 * Real.pi ≤ length v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zimmermann and Stoye construct a closed geodesic of length $2\\pi$ on $\\operatorname{St}(4,2)$ and note that it extends by adding fixed orthonormal columns and zero rows to every dimension in the stated range. They conjecture that this example is shortest.",
+      "id": "attainment",
+      "lean_fragment": "∃ c v, isNonconstantClosedGeodesic c v ∧ length v = 2 * Real.pi",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e7cf8a971d3752c6f35ddd6728142afa1de1f43f",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies a universal lower bound of twice pi and attainment in each allowed dimension. It encodes affine closed geodesics as periodic real matrix curves and measures length using the Frobenius norm.",
+      "credit": "Ralf Zimmermann and Jakob Stoye proposed the shortestness conjecture, constructed a closed geodesic of length twice pi and observed its extension to higher dimensions. Their example uses the Euclidean geodesic representation of Ralf Zimmermann and Knut Hüper.",
+      "motivation": "The length of a shortest closed geodesic enters the paper's discussion of the injectivity radius of real Stiefel manifolds with the induced Euclidean metric.",
+      "statement": "For every pair of integers $p\\ge 2$ and $n\\ge p+2$, prove or disprove that the minimum length among nonconstant closed geodesics of $\\operatorname{St}(n,p)$ with the Euclidean metric is $2\\pi$. In each such dimension, the claim is that every nonconstant closed geodesic has length at least $2\\pi$ and that some such geodesic has length exactly $2\\pi$.\n\nZimmermann and Stoye construct a closed geodesic of length $2\\pi$ on $\\operatorname{St}(4,2)$ and note that it extends by adding fixed orthonormal columns and zero rows to every dimension in the stated range. They conjecture that this example is shortest.",
+      "title": "Shortest closed geodesics on Euclidean Stiefel manifolds"
+    },
+    "zh": {
+      "contribution": "形式化陈述要求每条非恒定闭测地线的长度至少为两倍圆周率，并要求每组许可维数都能达到这一长度。仿射参数下的闭测地线用周期实矩阵曲线表示，长度以 Frobenius 范数计算。",
+      "credit": "Ralf Zimmermann 和 Jakob Stoye 提出最短性猜想，构造了长度为两倍圆周率的闭测地线，并指出它可嵌入所列的更高维数。他们使用 Ralf Zimmermann 和 Knut Hüper 给出的欧氏测地线表示。",
+      "motivation": "最短闭测地线的长度关系到论文对实 Stiefel 流形在诱导欧氏度量下的单射半径的讨论。",
+      "statement": "证明或否证如下猜想。对任意满足 $p\\ge 2$ 且 $n\\ge p+2$ 的整数维数，配备欧氏度量的 $\\operatorname{St}(n,p)$ 上，非恒定闭测地线的最短长度为 $2\\pi$。也就是说，在每组这样的维数中，每条非恒定闭测地线的长度都至少为 $2\\pi$，且存在一条长度恰为 $2\\pi$ 的闭测地线。\n\nZimmermann 和 Stoye 在 $\\operatorname{St}(4,2)$ 上构造了长度为 $2\\pi$ 的闭测地线，并指出可通过增添固定的正交归一列及零行，将其嵌入上述范围内的每组维数。作者猜想该例最短。",
+      "title": "欧氏 Stiefel 流形上最短闭测地线的长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020925-87C9-ShortestClosedGeodesicsOnEuclideanStiefelManifolds",
+  "review_scope": {
+    "boundary_cases": "The allowed dimensions include the base pair of four rows and two columns and permit both inequalities to be equalities. The curve family explicitly excludes constant curves.",
+    "correspondence": {
+      "conclusion": "For each allowed dimension pair, all eligible curves have length at least twice pi and one eligible curve attains twice pi.",
+      "correspondence": "Every closed affine geodesic of positive period can be rescaled to period one while preserving the length over its period. A curve satisfying the Lean predicate descends to a smooth closed affine geodesic with this same speed integral.",
+      "definitions": "Pages 2, 3 and 14 give the frame constraint, Frobenius inner product and induced Euclidean metric. The Lean curve predicate uses the associated normal acceleration equation and integrates the Frobenius speed.",
+      "hypotheses": "The paper and frozen statement use real frames with at least two columns and at least two additional ambient dimensions. The curves are nonconstant, affine geodesics with a positive closing period.",
+      "reviewer": "site-review-zZdsf6teSh9OA4XmbTPmqSpYkWNAZtUy3GQRY1-bJFo",
+      "scope": "Section 3.4 supplies the independent shortest-length conjecture and its attaining example. Section 3.3 poses a distinct conjecture about sectional curvature in codimension one.",
+      "source_statement": "The final paragraph of Section 3.4 on page 20 of arXiv version three conjectures that the displayed Euclidean closed geodesic is shortest. The preceding lines give its length and dimension range."
+    },
+    "dependencies": "The target uses finite matrices, the Frobenius norm scope, real differentiation and interval integration from Mathlib. The paper cites Zimmermann and Hüper for the explicit Euclidean geodesic representation.",
+    "domains": "Natural numbers index the two finite dimensions and exhaust the integer dimensions allowed by the inequalities. Time and matrix entries are real, and the conclusion ranges over curves at any starting frame.",
+    "nonvacuity": "The example rotates one frame column in a plane spanned by that column and a normal direction, leaving the other columns fixed. In each allowed dimension it traces one full turn and attains twice pi.",
+    "preparer": "site-publication-e7cf8a971d3752c6f35ddd6728142afa1de1f43f",
+    "reviewer": "site-review-zZdsf6teSh9OA4XmbTPmqSpYkWNAZtUy3GQRY1-bJFo",
+    "source_sha256": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4",
+    "target_digest": "4d0b5a78914fe5f48e6bfbbe62c1887c8cf6810fcde0fe48b2352e273d8f7e32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Zimmermann",
+      "Jakob Stoye"
+    ],
+    "locator": "Section Three dot Four, page twenty, final paragraph immediately before Section Four",
+    "path": "README.md",
+    "prior_credit": "Ralf Zimmermann and Jakob Stoye give the attaining example and its extension to all the stated dimensions in the closing paragraphs of Section Three dot Four. They use the geodesic representation of Ralf Zimmermann and Knut Hüper, Proposition One of Computing the Riemannian logarithm on the Stiefel manifold.",
+    "revision": "e7cf8a971d3752c6f35ddd6728142afa1de1f43f",
+    "sha256": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4"
+  },
+  "source_digest": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4",
+  "sources": {
+    "README.md": {
+      "sha256": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped Matrix.Norms.Frobenius\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n p : ℕ), 2 ≤ p → p + 2 ≤ n →\n    let isNonconstantClosedGeodesic (c v : ℝ → Matrix (Fin n) (Fin p) ℝ) : Prop :=\n      Function.Periodic c 1 ∧\n      (∃ s t : ℝ, c s ≠ c t) ∧\n      ∀ t : ℝ,\n        (c t).transpose * c t = 1 ∧\n        HasDerivAt c (v t) t ∧\n        HasDerivAt v (-(c t * ((v t).transpose * v t))) t\n    let length (v : ℝ → Matrix (Fin n) (Fin p) ℝ) : ℝ :=\n      ∫ t in (0 : ℝ)..(1 : ℝ), ‖v t‖\n    (∀ c v, isNonconstantClosedGeodesic c v → 2 * Real.pi ≤ length v) ∧\n    (∃ c v, isNonconstantClosedGeodesic c v ∧ length v = 2 * Real.pi)\n",
+    "state": "preparing",
+    "target_digest": "4d0b5a78914fe5f48e6bfbbe62c1887c8cf6810fcde0fe48b2352e273d8f7e32"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both weak inequalities permit the first allowed pair with four rows and two columns.",
+      "clause": "dimensions",
+      "conclusion": "The lower bound and an attaining curve are asserted inside the same dimension quantifier.",
+      "definitions": "The natural numbers n and p give the cardinalities of the row and column index types.",
+      "dependencies": "The dimension parameters enter the real matrix spaces through the finite index types.",
+      "hypotheses": "Both dimensions of an integer pair satisfying the displayed inequalities are positive.",
+      "nonvacuity": "The allowed pair with four rows and two columns is realized by the displayed geodesic.",
+      "quantifiers": "The outer universal quantifier includes every pair of allowed ambient and column dimensions.",
+      "scope_and_credit": "Section 3.4 on pages 19 and 20 gives the range for the example and shortestness question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation uses the identity on the column index even at the minimal dimension pair.",
+      "clause": "frame_constraint",
+      "conclusion": "At every time the columns are orthonormal and the curve lies on the real Stiefel manifold.",
+      "definitions": "The transpose product is the column Gram matrix, and one is the square identity matrix.",
+      "dependencies": "Mathlib supplies matrix transpose, matrix multiplication and the square identity matrix.",
+      "hypotheses": "The real rectangular matrix type uses the selected ambient dimension and column count.",
+      "nonvacuity": "The first coordinate columns of the ambient space give a frame in every allowed dimension.",
+      "quantifiers": "Each real time in the curve predicate carries its own matrix membership condition.",
+      "scope_and_credit": "The frame constraint agrees with the displayed definition in Section 2.1 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner product normalization applies at the coordinate frame of the base example as well.",
+      "clause": "euclidean_metric",
+      "conclusion": "The integral uses the speed associated with the induced Euclidean metric with unit normalization.",
+      "definitions": "The Frobenius norm is induced by the trace of the first transpose times the second matrix.",
+      "dependencies": "The Mathlib Frobenius norm scope supplies the matrix norm for the derivative and integral.",
+      "hypotheses": "The inner product on real ambient matrices restricts to the Stiefel tangent space.",
+      "nonvacuity": "A unit velocity moving a single column has Frobenius norm one in this normalization.",
+      "quantifiers": "The induced inner product applies to every pair of tangent matrices at each frame.",
+      "scope_and_credit": "Page 3 gives the ambient inner product and Section 3.3 on page 14 defines its tangent restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen period may repeat a shorter period, and each traversal contributes to the total length.",
+      "clause": "periodicity",
+      "conclusion": "The matrix curve closes with a unit period throughout the real time domain.",
+      "definitions": "A smooth affine closed geodesic gives a real line periodic curve with matching derivatives at the joins.",
+      "dependencies": "Function.Periodic supplies the pointwise identity for a fixed additive period.",
+      "hypotheses": "A chosen positive period can be affinely rescaled to one, preserving the length over that period.",
+      "nonvacuity": "The column in the paper’s explicit example makes exactly one full turn within the unit period.",
+      "quantifiers": "Adding one to any real time leaves the matrix value unchanged at that time.",
+      "scope_and_credit": "The construction on pages 19 and 20 uses an affine geodesic on the unit interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonconstancy condition excludes the fixed frame curve, which has zero length.",
+      "clause": "nonconstancy",
+      "conclusion": "The universal bound and witness both concern the same family of nonconstant closed curves.",
+      "definitions": "The existence of two unequal values is equivalent to nonconstancy of the frame curve.",
+      "dependencies": "The condition uses inequality of matrices indexed by the two finite index types.",
+      "hypotheses": "Nonconstancy accompanies periodicity, orthonormality and the geodesic equation.",
+      "nonvacuity": "The moving column takes different values at time zero and halfway through the period.",
+      "quantifiers": "Each eligible curve has two real times at which its frame values differ.",
+      "scope_and_credit": "The paper’s positive length rotation is an example of the nonconstant curves in question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The derivatives hold at a joining time, since the predicate differentiates on the entire real line.",
+      "clause": "affine_geodesic_equation",
+      "conclusion": "Differentiating the frame equation twice determines the normal factor as minus the velocity Gram matrix. Conversely this acceleration is normal and gives the affine geodesic equation.",
+      "definitions": "The first derivative is the velocity and the second is minus the frame times the velocity Gram matrix.",
+      "dependencies": "HasDerivAt expresses ambient real derivatives and the normal space follows from the frame constraint.",
+      "hypotheses": "For the induced metric an affine geodesic has normal ambient acceleration. The normal space at a frame consists of the frame multiplied on the right by symmetric matrices.",
+      "nonvacuity": "For the rotation the acceleration has the prescribed rotating column and zero fixed columns.",
+      "quantifiers": "One velocity curve is bound for each frame curve and both derivatives are imposed at every real time.",
+      "scope_and_credit": "Section 3.3 defines the induced metric and Section 3.4 credits Zimmermann and Hüper for the explicit geodesic representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint convention of the interval integral is immaterial to the length of a continuous speed.",
+      "clause": "one_period_length",
+      "conclusion": "The real integral supplies the length in both the lower bound and the equality.",
+      "definitions": "It integrates the Frobenius speed from zero to one over the chosen unit period.",
+      "dependencies": "The definition uses Mathlib interval integration and the scoped Frobenius norm.",
+      "hypotheses": "Differentiability of velocity implies continuity of speed and gives integrability on the compact interval.",
+      "nonvacuity": "The single moving column in the full rotation has constant speed twice pi on the unit interval.",
+      "quantifiers": "The length functional applies to every eligible velocity and to the existential witness velocity.",
+      "scope_and_credit": "The paper computes length on page 20 for the example restricted to the unit interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, and an eligible curve of smaller length would negate the universal lower bound.",
+      "clause": "global_lower_bound",
+      "conclusion": "The inequality puts twice pi on the lower side, matching the conjecture that the example is shortest.",
+      "definitions": "The geodesic predicate and one-period length functional apply to every tested curve.",
+      "dependencies": "The bound uses real pi together with the previously defined curve predicate and length.",
+      "hypotheses": "The antecedent requires a nonconstant closed affine geodesic for the induced Euclidean metric.",
+      "nonvacuity": "The displayed example inhabits the antecedent family in every allowed dimension.",
+      "quantifiers": "All eligible frame curves and their velocities are quantified in every allowed dimension pair.",
+      "scope_and_credit": "Zimmermann and Stoye conjecture the universal bound through their shortestness sentence on page 20.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base pair meets both lower dimension limits and each larger allowed pair admits its extension.",
+      "clause": "attainment",
+      "conclusion": "Attainment together with the universal lower bound specifies a minimum equal to twice pi.",
+      "definitions": "The witness satisfies the same closed geodesic predicate and exactly the claimed length.",
+      "dependencies": "The displayed matrix exponential uses the geodesic representation from reference thirty-five.",
+      "hypotheses": "The base example rotates one column in a perpendicular plane and extends by fixed columns and zero rows.",
+      "nonvacuity": "The moving unit column makes one full turn and supplies a positive length nonconstant witness.",
+      "quantifiers": "There is an existential curve and velocity witness in each allowed dimension pair.",
+      "scope_and_credit": "Section 3.4 on pages 19 and 20 credits Zimmermann and Stoye with the example and its extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "96ee26842b3cbfdaa27b7322dbcb07399e5a9e050991af9abddc37c195e156d1",
+  "repository": "lean4human/L4H-20261212-020925-87C9-ShortestClosedGeodesicsOnEuclideanStiefelManifolds",
+  "reviewer_operation": "site-review-zZdsf6teSh9OA4XmbTPmqSpYkWNAZtUy3GQRY1-bJFo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement expresses the independent conjecture in the final paragraph of Section 3.4 of arXiv:2403.01879v3. Pages 19 and 20 give the Euclidean example, dimension range, unit period and length. The audit covers the frame constraint, induced metric, periodicity, nonconstancy, affine equation and length in every eligible dimension. Both conjuncts correspond to the claimed minimum through the universal lower bound and its attainment. The codimension-one curvature conjecture and conditional injectivity-radius discussion have distinct source coordinates.",
+  "source_digest": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4",
+  "target_id": "proposition"
+}

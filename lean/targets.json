@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020925-87C9-ShortestClosedGeodesicsOnEuclideanStiefelManifolds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $p\\ge 2$ and $n\\ge p+2$, prove or disprove that the minimum length among nonconstant closed geodesics of $\\operatorname{St}(n,p)$ with the Euclidean metric is $2\\pi$. In each such dimension, the claim is that every nonconstant closed geodesic has length at least $2\\pi$ and that some such geodesic has length exactly $2\\pi$.\n\nZimmermann and Stoye construct a closed geodesic of length $2\\pi$ on $\\operatorname{St}(4,2)$ and note that it extends by adding fixed orthonormal columns and zero rows to every dimension in the stated range. They conjecture that this example is shortest.",
+          "title": "Shortest closed geodesics on Euclidean Stiefel manifolds",
+          "value": "Determines the shortest closed geodesic length for the embedded Frobenius metric in the stated dimensions. The length bound is the condition in the paper's discussion of the injectivity radius."
+        },
+        "zh": {
+          "statement": "证明或否证如下猜想。对任意满足 $p\\ge 2$ 且 $n\\ge p+2$ 的整数维数，配备欧氏度量的 $\\operatorname{St}(n,p)$ 上，非恒定闭测地线的最短长度为 $2\\pi$。也就是说，在每组这样的维数中，每条非恒定闭测地线的长度都至少为 $2\\pi$，且存在一条长度恰为 $2\\pi$ 的闭测地线。\n\nZimmermann 和 Stoye 在 $\\operatorname{St}(4,2)$ 上构造了长度为 $2\\pi$ 的闭测地线，并指出可通过增添固定的正交归一列及零行，将其嵌入上述范围内的每组维数。作者猜想该例最短。",
+          "title": "欧氏 Stiefel 流形上最短闭测地线的长度",
+          "value": "确定所列维数中由 Frobenius 内积诱导的欧氏度量下最短闭测地线的长度。这个长度下界是原文讨论单射半径时所需的条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Zimmermann",
+          "Jakob Stoye"
+        ],
+        "locator": "Section Three dot Four, page twenty, final paragraph immediately before Section Four",
+        "path": "README.md",
+        "prior_credit": "Ralf Zimmermann and Jakob Stoye give the attaining example and its extension to all the stated dimensions in the closing paragraphs of Section Three dot Four. They use the geodesic representation of Ralf Zimmermann and Knut Hüper, Proposition One of Computing the Riemannian logarithm on the Stiefel manifold.",
+        "revision": "e7cf8a971d3752c6f35ddd6728142afa1de1f43f",
+        "sha256": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4"
+      },
+      "state": "preparing",
+      "target_digest": "4d0b5a78914fe5f48e6bfbbe62c1887c8cf6810fcde0fe48b2352e273d8f7e32"
+    }
+  }
 }

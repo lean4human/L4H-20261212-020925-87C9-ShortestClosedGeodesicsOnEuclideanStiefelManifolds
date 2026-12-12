@@ -24,6 +24,30 @@
           "value": "确定所列维数中由 Frobenius 内积诱导的欧氏度量下最短闭测地线的长度。这个长度下界是原文讨论单射半径时所需的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The allowed dimensions include the base pair of four rows and two columns and permit both inequalities to be equalities. The curve family explicitly excludes constant curves.",
+        "correspondence": {
+          "conclusion": "For each allowed dimension pair, all eligible curves have length at least twice pi and one eligible curve attains twice pi.",
+          "correspondence": "Every closed affine geodesic of positive period can be rescaled to period one while preserving the length over its period. A curve satisfying the Lean predicate descends to a smooth closed affine geodesic with this same speed integral.",
+          "definitions": "Pages 2, 3 and 14 give the frame constraint, Frobenius inner product and induced Euclidean metric. The Lean curve predicate uses the associated normal acceleration equation and integrates the Frobenius speed.",
+          "hypotheses": "The paper and frozen statement use real frames with at least two columns and at least two additional ambient dimensions. The curves are nonconstant, affine geodesics with a positive closing period.",
+          "reviewer": "site-review-zZdsf6teSh9OA4XmbTPmqSpYkWNAZtUy3GQRY1-bJFo",
+          "scope": "Section 3.4 supplies the independent shortest-length conjecture and its attaining example. Section 3.3 poses a distinct conjecture about sectional curvature in codimension one.",
+          "source_statement": "The final paragraph of Section 3.4 on page 20 of arXiv version three conjectures that the displayed Euclidean closed geodesic is shortest. The preceding lines give its length and dimension range."
+        },
+        "dependencies": "The target uses finite matrices, the Frobenius norm scope, real differentiation and interval integration from Mathlib. The paper cites Zimmermann and Hüper for the explicit Euclidean geodesic representation.",
+        "domains": "Natural numbers index the two finite dimensions and exhaust the integer dimensions allowed by the inequalities. Time and matrix entries are real, and the conclusion ranges over curves at any starting frame.",
+        "evidence": {
+          "audit_sha256": "9a03dfc9db13b6f4a5dbbd30dc72c6e2f7246d9303997923d20cb7cb2fa77849",
+          "owner_pull_request": 1,
+          "proposal_sha256": "96ee26842b3cbfdaa27b7322dbcb07399e5a9e050991af9abddc37c195e156d1"
+        },
+        "nonvacuity": "The example rotates one frame column in a plane spanned by that column and a normal direction, leaving the other columns fixed. In each allowed dimension it traces one full turn and attains twice pi.",
+        "preparer": "site-publication-e7cf8a971d3752c6f35ddd6728142afa1de1f43f",
+        "reviewer": "site-review-zZdsf6teSh9OA4XmbTPmqSpYkWNAZtUy3GQRY1-bJFo",
+        "source_sha256": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4",
+        "target_digest": "4d0b5a78914fe5f48e6bfbbe62c1887c8cf6810fcde0fe48b2352e273d8f7e32"
+      },
       "source": {
         "authors": [
           "Ralf Zimmermann",
@@ -35,7 +59,7 @@
         "revision": "e7cf8a971d3752c6f35ddd6728142afa1de1f43f",
         "sha256": "98bfd8597aeec4a539036e21402cd7c6048aa793acf98fdac860d0bef8aa50d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d0b5a78914fe5f48e6bfbbe62c1887c8cf6810fcde0fe48b2352e273d8f7e32"
     }
   }
